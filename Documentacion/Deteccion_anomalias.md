@@ -1,3 +1,5 @@
+> **Nota:** este documento describe la versión anterior del control, con aprendizaje estadístico ([`codigo/version_anterior_welford/`](../codigo/version_anterior_welford/version_anterior_welford.ino)). El modelo final usa la lógica descrita en el [README](../README.md#lógica-de-control-final).
+
 # Detección de anomalías
 
 El Arduino mide dos variables: duración del bloqueo del haz durante un paso de fruta (ms) y promedio de iluminación durante la pausa (ADC de 0 a 1023).

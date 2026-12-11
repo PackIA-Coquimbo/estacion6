@@ -1,20 +1,15 @@
-# Protocolo de pruebas
+# Protocolo de pruebas (versión final)
 
-Las fotografías acreditan el montaje, pero no demuestran los resultados de las siguientes pruebas. Registrar los resultados reales durante la validación física.
+Registrar fecha, resultado y evidencia (foto o video) de cada prueba con el modelo final.
 
 | Prueba | Resultado esperado | Estado |
 | --- | --- | --- |
-| Encendido | Motor detenido | Pendiente |
-| Calibración libre/tapado | Diferencia de al menos 80 ADC | Pendiente |
-| Aprendizaje | Cinco ciclos normales aceptados | Pendiente |
-| Transporte normal | Un paso registrado; pausa de 5 s | Pendiente |
-| Bloqueo prolongado controlado del haz | Detención y alerta de posible atasco | Pendiente |
-| Ausencia de fruta | Detención y alerta de ausencia | Pendiente |
-| Bloqueo al inicio o durante análisis | Alerta de posición | Pendiente |
-| Alteración de luz sin bloqueo | Alerta de sensor si excede tolerancia | Pendiente |
-| Dos pasos o duración fuera de rango | Alerta de irregularidad | Pendiente |
-| Reconocimiento de alarma | Motor permanece detenido hasta reinicio manual | Pendiente |
-| Reinicio eléctrico | Recuperación del modelo y motor detenido al encender | Pendiente |
-| Integración con módulos | Pausa suficiente y fruta correctamente ubicada | Pendiente |
+| Encendido | Motor detenido, medición de 2 s y pitido de inicio | Pendiente |
+| Arranque | La cinta avanza al encender el haz de luz | Pendiente |
+| Paso de fruta | Detención de 5 s al cortar el haz y reanudación automática | Pendiente |
+| Ruido en el sensor | Cortes menores a 50 ms no detienen la cinta | Pendiente |
+| Fruta atascada | Tras 1 s sin luz al reanudar, motor detenido y pitido cada 1 s | Pendiente |
+| Salida de alarma | Al liberar el haz, se apaga el pitido y la cinta avanza | Pendiente |
+| Integración con módulos | La pausa de 5 s alcanza para el análisis de las demás estaciones | Pendiente |
 
-Realizar pruebas supervisadas, sin introducir manos ni objetos en partes móviles; simular el bloqueo del haz de forma segura. Registrar fecha, configuración, lectura LDR, duración del paso, resultado y evidencia. No energizar conexiones expuestas.
+Simular los bloqueos del haz de forma segura, sin introducir las manos en las partes móviles.
