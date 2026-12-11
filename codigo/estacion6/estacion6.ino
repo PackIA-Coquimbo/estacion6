@@ -7,7 +7,9 @@
 //  3. Si el haz se corta mas de 50 ms (paso de una fruta), detiene el motor 5 s.
 //  4. Reanuda el motor; si la luz no vuelve en 1 s, se detiene y pita cada 1 s
 //     hasta que el haz quede libre, y entonces vuelve a avanzar.
-// Monitor serie: 9600 baudios.
+// Monitor serie: 9600 baudios. Cada vez que cambia el estado, y al menos una vez
+// por segundo, envia una linea para el dashboard de PackIA:
+//   E6;<ESTADO>;<lectura LDR>      ej: E6;AVANZANDO;620
 
 const int PIN_ENB    = 9;
 const int PIN_IN3    = 8;
@@ -25,6 +27,11 @@ enum Estado { ESPERANDO_LUZ, AVANZANDO, PARADA, REANUDANDO, ALARMA };
 Estado estado = ESPERANDO_LUZ;
 unsigned long tEstado = 0, tOscuro = 0, tBeep = 0;
 int ambiente = 0, margen = 0;
+
+// Informe de estado por USB para el dashboard (mismo orden que el enum Estado)
+const char* const NOMBRES[] = {"ESPERANDO_LUZ", "AVANZANDO", "PARADA", "REANUDANDO", "ALARMA"};
+unsigned long tInforme = 0;
+Estado estadoInformado = ESPERANDO_LUZ;
 
 void setup() {
   pinMode(PIN_ENB, OUTPUT);
@@ -77,6 +84,16 @@ void loop() {
       if (hayLuz) { noTone(PIN_BUZZER); motor(true); tOscuro = 0; estado = AVANZANDO; }
       else if (ahora - tBeep >= INTERVALO_BEEP) { tBeep = ahora; pitido(); }
       break;
+  }
+
+  // Informe al dashboard: al cambiar de estado o cada 1 s
+  if (estado != estadoInformado || ahora - tInforme >= 1000) {
+    estadoInformado = estado;
+    tInforme = ahora;
+    Serial.print(F("E6;"));
+    Serial.print(NOMBRES[estado]);
+    Serial.print(';');
+    Serial.println(lectura);
   }
 }
 
