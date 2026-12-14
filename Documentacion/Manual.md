@@ -1,7 +1,7 @@
 # Manual de configuración y uso
 
 ## Programa
-Abrir `codigo/estacion6/estacion6.ino` en Arduino IDE, seleccionar **Arduino Uno** y el puerto, y cargar el sketch. El monitor serie usa **9600 baudios** (solo muestra el mensaje de inicio).
+Abrir `codigo/estacion6/estacion6.ino` en Arduino IDE, seleccionar **Arduino Uno** y el puerto, y cargar el sketch. El monitor serie usa **9600 baudios**. Además del mensaje de inicio, el Arduino envía cada segundo un heartbeat (`HB;E6;...`) y la línea de estado `E6;ESTADO;lectura` para el dashboard de la Estación 5. El formato está en el [README](../README.md#integración-con-la-estación-5-heartbeat-y-dashboard).
 
 ## Asignación de pines
 
